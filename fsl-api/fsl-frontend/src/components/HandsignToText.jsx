@@ -6,7 +6,7 @@ let hands = null;
 // This file turns on the webcam, draws the green skeleton lines on your hands,
 // and sends the hand positions to the Python backend (main.py) to guess the sign.
 // ============================================================================
-export default function HandsignToText({ onTelemetryUpdate, onPredictionUpdate, message, setMessage, prevMessage, setPrevMessage }) {
+export default function HandsignToText({ onTelemetryUpdate, onPredictionUpdate, message, setMessage }) {
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
   const [prediction, setPrediction] = useState("");
@@ -235,31 +235,20 @@ export default function HandsignToText({ onTelemetryUpdate, onPredictionUpdate, 
   // ------------------------------------------------------------------------
 
   const addSignToMessage = () => {
-    const currentMessage = message;
-    setMessage(prev => prev + message.trim() + ' ');
-    /*
-    if (prediction && prediction != 'Tracking motion...') { 
-      const newMessage = (prediction.length === 1 || prediction === 'NG')
-        ? prediction
-        : ' ' + prediction.replace(/\s+/g, '_')
-      setMessage(newMessage)
-    } else {
-      setMessage(' ')
+    if (prediction && prediction != 'Tracking motion...') {
+      setMessage((prev) =>{
+      const lastMessage = prev.at(-1);
+      const isLetter = (prediction.length === 1 || prediction === 'NG');
+      const newMessage = (prev.length === 0 || (isLetter && (lastMessage?.length === 1 || lastMessage === 'NG')))
+          ? [prediction]
+          : [' ', prediction];
+      return [...prev, ...newMessage]
+      });
     }
-      */
   }
 
   const removeSignFromMessage = () => {
-        setMessage((toMessage) => {
-        const trimmed = toMessage.trimEnd();
-        const lastSpaceIndex = trimmed.lastIndexOf(' ');
-
-        if (lastSpaceIndex === -1) {
-          return "";
-        }
-
-        return trimmed.substring(0, lastSpaceIndex);
-        });
+        setMessage((toMessage) => toMessage.slice(0, -1));
   }
 
   useEffect(() => {
@@ -332,14 +321,6 @@ export default function HandsignToText({ onTelemetryUpdate, onPredictionUpdate, 
         >
           DYNAMIC MODE
         </button>
-
-        <div className="text-white font-black">
-        prediction: {prediction} <br />
-        message: {message} <br />
-        prevMessage: {prevMessage} <br />
-        </div>
-
-
       </div>
     </div>
   );

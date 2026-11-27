@@ -2,6 +2,8 @@
 title TINIGKAMAY
 setlocal enabledelayedexpansion
 
+cd /d %~dp0
+
 timeout 1 >nul
 
 call :spinner 1

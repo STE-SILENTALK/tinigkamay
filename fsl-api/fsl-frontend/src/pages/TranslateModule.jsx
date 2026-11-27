@@ -20,8 +20,7 @@ export default function TranslateModule() {
   // Stores the live hand name ("Left", "Right", "Both Hands") and confidence % sent up from HandsignToText.jsx
   const [telemetry, setTelemetry] = useState({ hand: 'Waiting...', confidence: 0 });
   const [currentPredictionText, setCurrentPredictionText] = useState("");
-  const [message, setMessage] = useState("");
-  const [prevMessage, setPrevMessage] = useState("");
+  const [message, setMessage] = useState([]);
 
   // Copies the currently detected sign/word to the user's clipboard when clicking "Copy Text"
   const handleCopy = () => {
@@ -61,8 +60,7 @@ export default function TranslateModule() {
                   onTelemetryUpdate={setTelemetry} 
                   onPredictionUpdate={setCurrentPredictionText}
                   message={message}
-                  setMessage={setMessage}
-                  setPrevMessage={setPrevMessage} 
+                  setMessage={setMessage} 
                 />
               ) : (
                 /* 👉 EDIT HERE: Message shown inside the black box when the camera is turned off */
