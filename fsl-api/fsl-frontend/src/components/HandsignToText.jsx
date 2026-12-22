@@ -248,7 +248,7 @@ export default function HandsignToText({ onTelemetryUpdate, onPredictionUpdate, 
   }
 
   const removeSignFromMessage = () => {
-        setMessage((toMessage) => toMessage.slice(0, -1));
+        setMessage((toMessage) => toMessage.slice(0, -2));
   }
 
   useEffect(() => {

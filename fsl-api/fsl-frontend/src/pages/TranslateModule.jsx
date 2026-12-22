@@ -101,7 +101,9 @@ export default function TranslateModule() {
             </div>
 
              <div className="text-center font-bold">
-              {message}
+              {message?.map((item, index) => (
+                <span key={index} className="last:text-emerald-700">{item}</span>
+              ))}
              </div>
            </div>
          </div>
